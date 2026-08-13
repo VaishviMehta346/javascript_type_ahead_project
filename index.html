@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Type Ahead 👀</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="https://fav.farm/🔥" />
+</head>
+<body>
+
+  <form class="search-form">
+    <input type="text" class="search" placeholder="City or State" value="">
+    <ul class="suggestions">
+      <li>Filter for a city</li>
+      <li>or a state</li>
+    </ul>
+  </form>
+<script>
+const endpoint = 'https://gist.githubusercontent.com/Miserlou/c5cd8364bf9b2420bb29/raw/2bf258763cdddd704f8ffd3ea9a3e81d25e2c6f6/cities.json';
+ft=[];
+fv=[];let vd=0;
+function p(e){
+  
+  dp=e.target.value;
+ps=dp.toLowerCase();
+
+l='<span>'+dp+'</span>';
+if(dp=="") ps="-1";
+
+if(!document.querySelector(".added")){
+  
+  vd=document.createElement("div");
+  
+  vd.classList.add("added");
+}
+vd.innerHTML="";
+
+  
+  fv.forEach((t,ind)=> {
+    drf=document.createElement("div");
+
+    if(t.includes(`${ps}`)){
+
+arr=[];
+cnt=0;
+
+while(t.indexOf(`${ps}`,cnt)!=-1){
+yz=t.indexOf(`${ps}`,cnt)
+  arr.push(yz);
+  cnt=yz+1;
+}
+j=0;
+k=arr[0];
+s="";
+for(it=0;it<arr.length;it++){
+if(it!=0) {
+j=arr[it-1]+ ps.length;
+k=arr[it];
+}
+bn=ft[ind].slice(j,k);
+s+=bn;
+pk='<span>'+ ft[ind].slice(k,k+ps.length) + '</span>'
+s+=pk;
+}
+
+j=arr[arr.length-1]+ (ps.length);
+k=t.length;
+n=ft[ind].slice(j,k);
+s+=n;
+
+ts=document.createElement("div");
+ts.insertAdjacentHTML("beforeend",s);
+vd.append(ts);
+
+
+
+
+    }
+ else if(ps=="-1"){
+  drf.insertAdjacentHTML("beforeend",ft[ind]);
+  vd.append(drf);
+
+ }
+     
+   
+
+});
+document.body.append(vd);
+c=vd.querySelectorAll("span");
+cm=Array.from(c);
+for(h of cm) {
+  h.classList.add("vaishvi");
+}
+
+}
+
+
+f=fetch(endpoint).then((response)=>{
+  return response.json();
+}).then((x)=>{
+  s1=new Set();
+  x.forEach((y)=>{
+   
+    ft.push(y.city);
+    q=y.city.toLowerCase();
+    fv.push(q);
+    if(!s1.has(y.state)){
+      q=y.state.toLowerCase();
+      fv.push(q);
+    ft.push(y.state);
+    s1.add(y.state);
+    }
+  });
+  return ft;
+});
+fp=document.querySelector(".search");
+
+fp.addEventListener("input",p);
+
+</script>
+</body>
+</html>
